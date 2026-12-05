@@ -6387,3 +6387,19 @@ class Solution:
             if s[i] == s[len(s) - 1 - i]:
                 return i
         return -1
+
+05/12
+# 3561. Resulting String After Adjacent Removals
+
+class Solution:
+    def resultingString(self, s: str) -> str:
+        st = []
+        for c in s:
+            if st:
+                t = st[-1]
+                d = abs(ord(t) - ord(c))
+                if d == 1 or d == 25:
+                    st.pop()
+                    continue
+            st.append(c)
+        return ''.join(st)
