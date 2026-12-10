@@ -551,6 +551,7 @@ I update this repo daily with my solution for each day.
 | 519 |     leetcode      |   py       | leetcode_2.0.txt | 05/12|
 | 520 |     leetcode      |   py       | leetcode_2.0.txt | 06/12|
 | 521 |     leetcode      |   py       | leetcode_2.0.txt | 09/12|
+| 522 |     leetcode      |   py       | leetcode_2.0.txt | 10/12|
 
 
 
