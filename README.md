@@ -554,6 +554,7 @@ I update this repo daily with my solution for each day.
 | 522 |     leetcode      |   py       | leetcode_2.0.txt | 10/12|
 | 523 |     leetcode      |   py       | leetcode_2.0.txt | 11/12|
 | 524 |     leetcode      |   py       | leetcode_2.0.txt | 12/12|
+| 525 |     leetcode      |   py       | leetcode_2.0.txt | 13/12|
 
 
 
