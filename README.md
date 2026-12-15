@@ -556,6 +556,7 @@ I update this repo daily with my solution for each day.
 | 524 |     leetcode      |   py       | leetcode_2.0.txt | 12/12|
 | 525 |     leetcode      |   py       | leetcode_2.0.txt | 13/12|
 | 526 |     leetcode      |   py       | leetcode_2.0.txt | 14/12|
+| 527 |     leetcode      |   py       | leetcode_2.0.txt | 15/12|
 
 
 
@@ -570,21 +571,4 @@ To complete 200 days of continuous learning, strengthen algorithmic thinking, an
 ---
 
 > Feel free to ⭐ the repo and follow my journey! Let's grow together 💪
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
