@@ -6791,3 +6791,10 @@ class Solution:
             last[c] = i
 
         return ans
+
+24/12
+# 319. Bulb Switcher
+
+class Solution:
+    def bulbSwitch(self, n: int) -> int:
+        return int(n ** 0.5)
