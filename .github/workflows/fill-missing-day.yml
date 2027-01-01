@@ -1,0 +1,43 @@
+name: Fill missing day
+
+on:
+  schedule:
+    - cron: "25 18 * * *"   # 23:55 IST every day (GitHub may start it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      attribution_test:
+        description: "Only make an empty test commit, to check GitHub credits it to you"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Commits are signed with your own name and email, so GitHub counts them as your contributions.
+      - name: Sign commits as you
+        run: |
+          git config user.name "Mohammed Shajith"
+          git config user.email "ahamedmumthaj@gmail.com"
+
+      - name: Attribution test
+        if: ${{ inputs.attribution_test }}
+        run: |
+          git commit --allow-empty -m "Test: check the automatic commit counts as mine"
+          git push
+
+      - name: Add a placeholder row if today isn't recorded
+        if: ${{ !inputs.attribution_test }}
+        run: |
+          python3 .github/scripts/fill_missing_day.py README.md
+          if git diff --quiet; then
+            echo "No changes."
+          else
+            git commit -am "Mark missed day"
+            git pull --rebase origin main && git push
+          fi
