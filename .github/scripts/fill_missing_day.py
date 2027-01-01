@@ -1,6 +1,6 @@
 """Adds a placeholder row to the progress table for any day that wasn't recorded.
 
-Runs every night near 23:55 IST from .github/workflows/fill-missing-day.yml.
+Runs every night near 23:50 IST from .github/workflows/fill-missing-day.yml.
 If the last row in the table already has today's date, it does nothing.
 Otherwise it adds one row per missing day, up to and including today, e.g.
 | 544 |     -     |   -       | - | 01/01|

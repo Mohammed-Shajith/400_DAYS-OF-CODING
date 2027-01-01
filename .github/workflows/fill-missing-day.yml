@@ -2,7 +2,7 @@ name: Fill missing day
 
 on:
   schedule:
-    - cron: "25 18 * * *"   # 23:55 IST every day (GitHub may start it a few minutes late)
+    - cron: "20 18 * * *"   # 23:50 IST every day (GitHub may start it a few minutes late)
   workflow_dispatch:
     inputs:
       attribution_test:
