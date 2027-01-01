@@ -1,0 +1,29 @@
+name: Fill missing day
+
+on:
+  schedule:
+    - cron: "25 18 * * *"   # 23:55 IST every day (GitHub may start it a few minutes late)
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add a placeholder row if today isn't recorded
+        run: python3 .github/scripts/fill_missing_day.py README.md
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No changes."
+          else
+            git commit -am "Mark missed day"
+            git pull --rebase origin main && git push
+          fi
